@@ -9,7 +9,7 @@ app.MapGet("/books", async () =>
 {
     using var conn = new NpgsqlConnection(cs);
     return await conn.QueryAsync<Book>(
-        "SELECT id, title, author, price FROM books ORDER BY id");
+        "SELECT id, title, author, price FROM books ORDER BY price");
 });
 
 app.MapGet("/books/{id:int}", async (int id) =>
