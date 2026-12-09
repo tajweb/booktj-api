@@ -12,6 +12,15 @@ app.MapGet("/books", async () =>
         "SELECT id, title, author, price FROM books ORDER BY id");
 });
 
+app.MapGet("/books/{id:int}", async (int id) =>
+{
+    using var conn = new NpgsqlConnection(cs);
+    var book = await conn.QuerySingleOrDefaultAsync<Book>(
+        "SELECT id, title, author, price FROM books WHERE id = @Id", new { Id = id });
+    return book is null ? Results.NotFound() : Results.Ok(book);
+});
+
+
 app.Run();
 
 public class Book
