@@ -20,6 +20,11 @@ app.MapGet("/books/{id:int}", async (int id) =>
     return book is null ? Results.NotFound() : Results.Ok(book);
 });
 
+app.MapGet("/books/count", async () =>
+{
+    using var conn = new NpgsqlConnection(cs);
+    return await conn.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM books");
+});
 
 app.Run();
 
